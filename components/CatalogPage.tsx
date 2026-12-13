@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, MapPin, Search, Share2, ShoppingBag } from "lucide-react";
+import { ArrowRight, Check, MapPin, Search, Share2 } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { formatPrice, normalizeWhatsAppNumber, Product, restoreProducts, shopContact, starterProducts } from "./data";
 
@@ -50,7 +50,7 @@ export default function CatalogPage() {
 
   return <main className="catalog-page">
     <header className="site-header storefront-header"><BrandLogo/><nav><Link href="/">Home</Link><Link href="/fragrances" aria-current="page">Fragrance</Link><Link href="/#story">Our story</Link></nav><label className="header-search"><Search size={16}/><input type="search" aria-label="Search fragrances" placeholder="Search all fragrances" value={query} onChange={e => setQuery(e.target.value)}/></label><div className="header-actions"><Link href="/#service" className="bag-link">CONTACT <ArrowRight size={15}/></Link></div></header>
-    <section className="catalog-hero"><div className="eyebrow dark"><span/> THE SCENT EDIT</div><h1>Find your <i>forever.</i></h1><p>Explore the collection by scent family and find the fragrance that feels like you.</p><div className="catalog-count"><ShoppingBag size={14}/>{filtered.length} fragrances</div></section>
+    <section className="catalog-hero"><div className="eyebrow dark"><span/> THE SCENT EDIT</div></section>
     <nav className="category-nav" aria-label="Shop by fragrance family">{fragranceCategories.map(category => <a key={category} href={`#${category.toLowerCase()}`}>{category}<ArrowRight size={13}/></a>)}</nav>
     <div className="catalog-content">{fragranceCategories.map(category => {
       const group = filtered.filter(product => product.category === category);

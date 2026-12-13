@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import "./icons.css";
+
+export const metadata: Metadata = {
+  title: "Scentboss — The art of being remembered",
+  description: "Considered fragrance. Unforgettable presence. Discover your next signature scent.",
+  openGraph: {
+    title: "Scentboss — The art of being remembered",
+    description: "Considered fragrance. Unforgettable presence.",
+    images: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85"],
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}

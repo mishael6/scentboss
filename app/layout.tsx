@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./icons.css";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Scentboss — The art of being remembered",
   description: "Considered fragrance. Unforgettable presence. Discover your next signature scent.",

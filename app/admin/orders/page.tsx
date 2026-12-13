@@ -4,6 +4,11 @@ import Admin from "@/components/Admin";
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/admin-auth";
 import "../admin-auth.css";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 export const metadata = { title: "Orders · Scentboss Studio" };
 export default async function AdminOrdersPage() {
   const cookieStore = await cookies();

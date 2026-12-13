@@ -1,5 +1,6 @@
 import Admin from "@/components/Admin";
 import "./admin-auth.css";
+import "./product-form.css";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/admin-auth";

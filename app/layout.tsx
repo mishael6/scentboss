@@ -5,6 +5,11 @@ import "./icons.css";
 export const metadata: Metadata = {
   title: "Scentboss — The art of being remembered",
   description: "Considered fragrance. Unforgettable presence. Discover your next signature scent.",
+  icons: {
+    icon: "/scentboss-logo.jpg",
+    shortcut: "/scentboss-logo.jpg",
+    apple: "/scentboss-logo.jpg",
+  },
   openGraph: {
     title: "Scentboss — The art of being remembered",
     description: "Considered fragrance. Unforgettable presence.",

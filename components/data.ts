@@ -15,8 +15,8 @@ export const shopContact = {
   phone: "0558585302",
   whatsapp: "233558585302",
   location: "Onion Market (Kumasi)",
-  tiktok: "https://www.tiktok.com/@scentboss",
-  instagram: "https://www.instagram.com/scentboss/",
+  tiktok: "https://www.tiktok.com/@mr.nell01?_r=1&_t=ZS-9CFQdc9bmvG",
+  instagram: "https://www.instagram.com/scentboss.gh?cnvx=MWc0bjR2OXVmdzhmNQ==",
   whatsappCommunity: "https://chat.whatsapp.com/BhJ9gRkXKsuHFJIcJEJ3HU?s=cl&p=a&iam=2",
 };
 

@@ -34,12 +34,16 @@ async function ensureCatalog(db: Db) {
   const products = db.collection<CatalogDocument>("products");
   const metadata = db.collection<{ _id: string; value: string }>("catalog_meta");
 
-  await Promise.all(starterProducts.map(product => products.updateOne(
-    { _id: product.id },
-    { $setOnInsert: { ...product, _id: product.id, createdAt: new Date(), updatedAt: new Date() } },
-    { upsert: true },
-  )));
-  await metadata.updateOne({ _id: "seeded-v1" }, { $setOnInsert: { value: "true" } }, { upsert: true });
+  // Starter products are initial data, not defaults to restore on every request.
+  // Re-seeding here made deleted built-in products reappear after each catalog read.
+  if (!(await metadata.findOne({ _id: "seeded-v1" }))) {
+    await Promise.all(starterProducts.map(product => products.updateOne(
+      { _id: product.id },
+      { $setOnInsert: { ...product, _id: product.id, createdAt: new Date(), updatedAt: new Date() } },
+      { upsert: true },
+    )));
+    await metadata.updateOne({ _id: "seeded-v1" }, { $setOnInsert: { value: "true" } }, { upsert: true });
+  }
   return { products, metadata };
 }
 

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Instagram, MapPin, Menu, Music2, Phone, Search, Share2, ShieldCheck, Sparkles, Truck, Users, X } from "lucide-react";
 import Link from "next/link";
-import { categories, formatPrice, normalizeWhatsAppNumber, Product, restoreProducts, shopContact, starterProducts } from "./data";
+import { categories, formatPrice, normalizeWhatsAppNumber, Product, shopContact, starterProducts } from "./data";
 import BrandLogo from "./BrandLogo";
 
 const imageFallback = "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=85";
@@ -16,8 +16,11 @@ export default function Shop() {
   const [notice, setNotice] = useState("");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("scentboss-products");
-    setProducts(restoreProducts(saved));
+    fetch("/api/products", { cache: "no-store" }).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load the fragrance collection.");
+      setProducts(data.products);
+    }).catch(() => setNotice("The fragrance collection is temporarily unavailable."));
   }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;

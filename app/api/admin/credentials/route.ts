@@ -6,12 +6,19 @@ function isAdmin(request: NextRequest) {
   return isValidAdminSession(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
 }
 
+function credentialStorageError(error: unknown, action: "load" | "save") {
+  if (error instanceof Error && error.message.includes("NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN")) return error.message;
+  const message = error instanceof Error ? error.message : "Unknown credential storage error";
+  console.error(`Admin credential ${action} failed: ${message}`);
+  return "Admin credential storage is unavailable. Check the server logs and Netlify Blobs access settings.";
+}
+
 export async function GET(request: NextRequest) {
   if (!isAdmin(request)) return NextResponse.json({ error: "Sign in to manage admin credentials." }, { status: 401 });
   try {
     return NextResponse.json({ username: await getAdminLoginUsername() }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return NextResponse.json({ error: "Could not load admin credentials." }, { status: 503 });
+  } catch (error) {
+    return NextResponse.json({ error: credentialStorageError(error, "load") }, { status: 503 });
   }
 }
 
@@ -38,7 +45,7 @@ export async function POST(request: NextRequest) {
     const hashedPassword = await hashAdminPassword(password);
     await saveStoredAdminCredentials({ username, ...hashedPassword });
     return NextResponse.json({ ok: true, username }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return NextResponse.json({ error: "Could not save admin credentials. Try again shortly." }, { status: 503 });
+  } catch (error) {
+    return NextResponse.json({ error: credentialStorageError(error, "save") }, { status: 503 });
   }
 }

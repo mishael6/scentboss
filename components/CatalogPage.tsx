@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, Search, Share2 } from "lucide-react";
 import BrandLogo from "./BrandLogo";
-import { formatPrice, normalizeWhatsAppNumber, Product, restoreProducts, shopContact, starterProducts } from "./data";
+import { formatPrice, normalizeWhatsAppNumber, Product, shopContact, starterProducts } from "./data";
 
 const fragranceCategories = ["Woody", "Floral", "Fresh", "Oriental"];
 
@@ -13,7 +13,13 @@ export default function CatalogPage() {
   const [query, setQuery] = useState("");
   const [notice, setNotice] = useState("");
 
-  useEffect(() => { setProducts(restoreProducts(localStorage.getItem("scentboss-products"))); }, []);
+  useEffect(() => {
+    fetch("/api/products", { cache: "no-store" }).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not load the fragrance collection.");
+      setProducts(data.products);
+    }).catch(() => setNotice("The fragrance collection is temporarily unavailable."));
+  }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("scroll-motion-enabled");

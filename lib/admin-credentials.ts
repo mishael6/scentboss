@@ -11,6 +11,18 @@ const BLOB_STORE = "scentboss-admin-auth";
 const BLOB_KEY = "credentials-v1";
 const LOCAL_FILE = path.join(process.cwd(), ".local-data", "admin-credentials.json");
 
+function getNetlifyCredentialStore() {
+  const context = process.env.NETLIFY_BLOBS_CONTEXT || (globalThis as typeof globalThis & { netlifyBlobsContext?: unknown }).netlifyBlobsContext;
+  if (context) return getStore({ name: BLOB_STORE, consistency: "eventual" });
+
+  const siteID = process.env.NETLIFY_SITE_ID;
+  const token = process.env.NETLIFY_AUTH_TOKEN;
+  if (!siteID || !token) {
+    throw new Error("Netlify credential storage needs NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN configured for this site.");
+  }
+  return getStore({ name: BLOB_STORE, siteID, token, consistency: "eventual" });
+}
+
 export type StoredAdminCredentials = {
   username: string;
   salt: string;
@@ -46,7 +58,7 @@ export async function hashAdminPassword(password: string, salt = randomBytes(16)
 
 export async function readStoredAdminCredentials(): Promise<StoredAdminCredentials | null> {
   if (isNetlifyRuntime()) {
-    const value: unknown = await getStore({ name: BLOB_STORE, consistency: "strong" }).get(BLOB_KEY, { type: "json" });
+    const value: unknown = await getNetlifyCredentialStore().get(BLOB_KEY, { type: "json" });
     return isStoredCredentials(value) ? value : null;
   }
 
@@ -61,7 +73,7 @@ export async function readStoredAdminCredentials(): Promise<StoredAdminCredentia
 
 export async function saveStoredAdminCredentials(credentials: StoredAdminCredentials) {
   if (isNetlifyRuntime()) {
-    await getStore({ name: BLOB_STORE, consistency: "strong" }).set(BLOB_KEY, JSON.stringify(credentials));
+    await getNetlifyCredentialStore().set(BLOB_KEY, JSON.stringify(credentials));
     return;
   }
 
